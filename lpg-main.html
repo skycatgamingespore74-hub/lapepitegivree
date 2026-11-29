@@ -3104,31 +3104,31 @@ Article ajouté au panier
 </div>
     <!-- END sections: header-group -->
     <!-- BEGIN sections: main-group -->
-    <div class="page-width" style="padding: 40px 20px; max-width: 680px; margin: 0 auto;">
-      <div style="background: #ffffff; border: 1.5px solid #008060; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 40px;">
+    <div class="page-width" style="padding: 40px 20px; max-width: 650px; margin: 0 auto;">
+      <div class="color-background-1 gradient" style="padding: 30px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.1); box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
 
         <div style="text-align: center; margin-bottom: 24px;">
-          <h2 style="color: #008060; font-size: 22px; font-weight: 700; margin: 0 0 6px 0;">💬 Discussion Communautaire 💎</h2>
-          <p style="color: #6d7175; font-size: 13px; margin: 0;">Échangez, partagez vos coups de cœur et discutez entre passionnés de bijoux !</p>
+          <h2 class="h2" style="color: rgb(var(--color-foreground)); font-size: 24px; margin: 0 0 8px 0;">💬 Discussion Communautaire 💎</h2>
+          <p style="color: rgba(var(--color-foreground), 0.75); font-size: 14px; margin: 0;">Partagez vos coups de cœur et discutez entre passionnés de bijoux !</p>
         </div>
 
         <!-- Boîte des messages -->
-        <div id="communityChatMessages" style="background: #f6f6f7; border: 1px solid #e1e3e5; border-radius: 10px; height: 340px; overflow-y: auto; padding: 16px; margin-bottom: 20px; font-size: 13px; color: #202223;">
+        <div id="communityChatMessages" class="field" style="height: 340px; overflow-y: auto; padding: 16px; margin-bottom: 20px; border-radius: 8px; background: rgba(var(--color-background), 0.8);">
           <!-- Chargé dynamiquement -->
         </div>
 
-        <!-- Formulaire -->
-        <div style="margin-bottom: 14px;">
-          <label for="chatPseudo" style="display: block; font-size: 12px; font-weight: 600; color: #5c5f62; margin-bottom: 4px;">Votre Pseudo / Prénom :</label>
-          <input type="text" id="chatPseudo" placeholder="Ex: Chloé 💍" style="width: 100%; padding: 12px; border: 1px solid #8c9196; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; background: #fff; color: #202223;">
+        <!-- Formulaire avec les classes Shopify Dawn -->
+        <div class="field" style="margin-bottom: 15px;">
+          <input type="text" id="chatPseudo" class="field__input" placeholder="Votre Pseudo / Prénom">
+          <label class="field__label" for="chatPseudo">Votre Pseudo / Prénom</label>
         </div>
 
-        <div style="margin-bottom: 16px;">
-          <label for="chatText" style="display: block; font-size: 12px; font-weight: 600; color: #5c5f62; margin-bottom: 4px;">Votre Message :</label>
-          <textarea id="chatText" placeholder="Écrivez votre message à la communauté..." style="width: 100%; padding: 12px; border: 1px solid #8c9196; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; height: 80px; resize: vertical; background: #fff; color: #202223;"></textarea>
+        <div class="field" style="margin-bottom: 20px;">
+          <textarea id="chatText" class="field__input" placeholder="Votre message..." style="height: 90px; padding-top: 18px;"></textarea>
+          <label class="field__label" for="chatText">Votre Message</label>
         </div>
 
-        <button onclick="postCommunityMessage()" style="background: #008060; color: #fff; border: none; padding: 14px; width: 100%; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; transition: background 0.2s;">Publier sur le Chat Communautaire</button>
+        <button type="button" onclick="postCommunityMessage()" class="button button--primary" style="width: 100%;">Publier sur le Chat</button>
       </div>
     </div>
 
@@ -4278,4 +4278,3 @@ Article ajouté au panier
 
 <shop-cart-sync data-instance-id="130fb1fc-80f3-4889-8778-57f9ac89e8f6"></shop-cart-sync><div id="apo-body-tooltip" class="apo-body-tooltip"></div><script src="https://cdn.shopify.com/extensions/01a2159e-3c87-7842-9ef6-6c979d3d5441/ecomsend-242/assets/ecomsend.js" async="" data-ecomsend-tag="main-script"></script><div><div id="smile-ui-container" style="position: fixed; width: 0px; height: 0px; bottom: 0px; right: 0px; z-index: 2147483647;"><div class="smile-launcher-frame-container smile-launcher-border-radius-circular smile-launcher-closed smile-launcher-animate 
         " style="bottom: 20px; width: 60px; right: 20px;"><iframe title="Bouton pour ouvrir la fenêtre contextuelle du programme de fidélité" class="smile-launcher-frame"></iframe></div></div></div></body></html>
-
