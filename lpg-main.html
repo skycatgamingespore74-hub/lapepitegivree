@@ -3175,25 +3175,31 @@ Article ajouté au panier
                 const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                 const isSensitive = hasForbiddenContent(m.message);
 
-                html += '<div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.1);">';
+                html += '<div style="margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 4px;">';
+
+                // Ligne supérieure : Auteur et Heure
+                html += '<div style="display: flex; justify-content: space-between; align-items: center;">';
                 if (isSensitive) {
                     html += '<span style="color: red; font-weight: bold;">⚠️ [Contenu restreint]</span>';
                 } else {
-                    html += '<strong style="color: #008060;">' + escapeHtml(m.name) + '</strong>';
+                    html += '<strong style="color: #008060; font-size: 14px;">' + escapeHtml(m.name) + '</strong>';
                 }
-                html += '<span style="float: right; color: #8c9196; font-size: 11px;">' + timeStr + '</span>';
+                html += '<span style="color: #8c9196; font-size: 11px;">' + timeStr + '</span>';
+                html += '</div>';
 
+                // Corps du message
                 if (isSensitive) {
-                    html += '<div style="margin-top: 6px;">';
+                    html += '<div style="margin-top: 4px;">';
                     html += '<button type="button" onclick="toggleMessageContent(' + index + ')" style="background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: bold;">View message</button>';
                     html += '<div id="content_sens_' + index + '" style="display: none; margin-top: 6px; color: red; font-weight: bold; word-break: break-word;">' + escapeHtml(m.message) + '</div>';
                     html += '</div>';
                 } else {
-                    html += '<div style="margin-top: 4px; color: #202223; font-size: 13px; word-break: break-word; line-height: 1.4;">' + escapeHtml(m.message) + '</div>';
+                    html += '<div style="color: #202223; font-size: 13px; word-break: break-word; line-height: 1.4;">' + escapeHtml(m.message) + '</div>';
                 }
 
+                // Image éventuelle
                 if (m.image) {
-                    html += '<div style="margin-top: 8px;"><img src="' + m.image + '" style="max-width: 100%; max-height: 180px; border-radius: 6px; border: 1px solid #ccc;"></div>';
+                    html += '<div style="margin-top: 8px;"><img src="' + m.image + '" onclick="openImageModal(\'' + m.image + '\')" style="max-width: 100%; max-height: 180px; border-radius: 6px; border: 1px solid #ccc; cursor: pointer;" title="Cliquer pour agrandir" alt="Image partagée"></div>';
                 }
 
                 html += '</div>';
@@ -4342,5 +4348,3 @@ Article ajouté au panier
 
 <shop-cart-sync data-instance-id="130fb1fc-80f3-4889-8778-57f9ac89e8f6"></shop-cart-sync><div id="apo-body-tooltip" class="apo-body-tooltip"></div><script src="https://cdn.shopify.com/extensions/01a2159e-3c87-7842-9ef6-6c979d3d5441/ecomsend-242/assets/ecomsend.js" async="" data-ecomsend-tag="main-script"></script><div><div id="smile-ui-container" style="position: fixed; width: 0px; height: 0px; bottom: 0px; right: 0px; z-index: 2147483647;"><div class="smile-launcher-frame-container smile-launcher-border-radius-circular smile-launcher-closed smile-launcher-animate
         " style="bottom: 20px; width: 60px; right: 20px;"><iframe title="Bouton pour ouvrir la fenêtre contextuelle du programme de fidélité" class="smile-launcher-frame"></iframe></div></div></div></body></html>
-
-    
