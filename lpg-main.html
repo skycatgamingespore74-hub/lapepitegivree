@@ -3104,12 +3104,105 @@ Article ajouté au panier
 </div>
     <!-- END sections: header-group -->
     <!-- BEGIN sections: main-group -->
+    <div class="page-width" style="padding: 40px 20px; max-width: 680px; margin: 0 auto;">
+      <div style="background: #ffffff; border: 1.5px solid #008060; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 40px;">
 
+        <div style="text-align: center; margin-bottom: 24px;">
+          <h2 style="color: #008060; font-size: 22px; font-weight: 700; margin: 0 0 6px 0;">💬 Discussion Communautaire 💎</h2>
+          <p style="color: #6d7175; font-size: 13px; margin: 0;">Échangez, partagez vos coups de cœur et discutez entre passionnés de bijoux !</p>
+        </div>
 
+        <!-- Boîte des messages -->
+        <div id="communityChatMessages" style="background: #f6f6f7; border: 1px solid #e1e3e5; border-radius: 10px; height: 340px; overflow-y: auto; padding: 16px; margin-bottom: 20px; font-size: 13px; color: #202223;">
+          <!-- Chargé dynamiquement -->
+        </div>
 
+        <!-- Formulaire -->
+        <div style="margin-bottom: 14px;">
+          <label for="chatPseudo" style="display: block; font-size: 12px; font-weight: 600; color: #5c5f62; margin-bottom: 4px;">Votre Pseudo / Prénom :</label>
+          <input type="text" id="chatPseudo" placeholder="Ex: Chloé 💍" style="width: 100%; padding: 12px; border: 1px solid #8c9196; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; background: #fff; color: #202223;">
+        </div>
 
+        <div style="margin-bottom: 16px;">
+          <label for="chatText" style="display: block; font-size: 12px; font-weight: 600; color: #5c5f62; margin-bottom: 4px;">Votre Message :</label>
+          <textarea id="chatText" placeholder="Écrivez votre message à la communauté..." style="width: 100%; padding: 12px; border: 1px solid #8c9196; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 13px; height: 80px; resize: vertical; background: #fff; color: #202223;"></textarea>
+        </div>
 
-      
+        <button onclick="postCommunityMessage()" style="background: #008060; color: #fff; border: none; padding: 14px; width: 100%; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; transition: background 0.2s;">Publier sur le Chat Communautaire</button>
+      </div>
+    </div>
+
+    <script>
+        function getChatMsgs() {
+            try {
+                const data = localStorage.getItem('lpg_community_chat_v2');
+                if (data) return JSON.parse(data);
+            } catch(e) {}
+            return [
+                { name: "La Pépite Givrée", message: "Bienvenue sur le chat communautaire officiel ! Partagez vos coups de cœur et vos avis sur nos bijoux 💎✨", timestamp: Date.now() - 3600000 },
+                { name: "Marie 💍", message: "Le bracelet gravé est juste magnifique, reçu en 2 jours ! 💖", timestamp: Date.now() - 1800000 }
+            ];
+        }
+
+        function saveChatMsgs(msgs) {
+            try {
+                localStorage.setItem('lpg_community_chat_v2', JSON.stringify(msgs));
+            } catch(e) {}
+        }
+
+        function renderChatMsgs() {
+            const container = document.getElementById('communityChatMessages');
+            const msgs = getChatMsgs();
+            let html = '';
+            msgs.forEach(m => {
+                const date = new Date(m.timestamp);
+                const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                html += '<div style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e1e3e5;">';
+                html += '<strong style="color: #008060; font-size: 13px;">' + escapeHtml(m.name) + '</strong>';
+                html += '<span style="float: right; color: #8c9196; font-size: 11px;">' + timeStr + '</span>';
+                html += '<div style="margin-top: 4px; color: #202223; font-size: 13px; word-break: break-word; line-height: 1.5;">' + escapeHtml(m.message) + '</div>';
+                html += '</div>';
+            });
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function postCommunityMessage() {
+            const pseudo = document.getElementById('chatPseudo').value.trim() || 'Membre Anonyme';
+            const text = document.getElementById('chatText').value.trim();
+            if (!text) {
+                alert('Veuillez écrire un message.');
+                return;
+            }
+
+            localStorage.setItem('lpg_chat_pseudo', pseudo);
+
+            const msgs = getChatMsgs();
+            msgs.unshift({
+                name: pseudo,
+                message: text,
+                timestamp: Date.now()
+            });
+
+            if (msgs.length > 50) msgs.pop();
+            saveChatMsgs(msgs);
+
+            document.getElementById('chatText').value = '';
+            renderChatMsgs();
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        window.onload = function() {
+            const savedPseudo = localStorage.getItem('lpg_chat_pseudo');
+            if (savedPseudo) {
+                document.getElementById('chatPseudo').value = savedPseudo;
+            }
+            renderChatMsgs();
+        };
+    </script>
     <!-- END sections: main-group -->      
     <!-- BEGIN sections: footer-group -->
 <section id="shopify-section-sections--22433246970205__newsletter_Rt8gGP" class="shopify-section shopify-section-group-footer-group section"><link href="//lapepitegivree.fr/cdn/shop/t/7/assets/component-newsletter.css?v=4727253280200485261712656437" rel="stylesheet" type="text/css" media="all">
@@ -4185,3 +4278,4 @@ Article ajouté au panier
 
 <shop-cart-sync data-instance-id="130fb1fc-80f3-4889-8778-57f9ac89e8f6"></shop-cart-sync><div id="apo-body-tooltip" class="apo-body-tooltip"></div><script src="https://cdn.shopify.com/extensions/01a2159e-3c87-7842-9ef6-6c979d3d5441/ecomsend-242/assets/ecomsend.js" async="" data-ecomsend-tag="main-script"></script><div><div id="smile-ui-container" style="position: fixed; width: 0px; height: 0px; bottom: 0px; right: 0px; z-index: 2147483647;"><div class="smile-launcher-frame-container smile-launcher-border-radius-circular smile-launcher-closed smile-launcher-animate 
         " style="bottom: 20px; width: 60px; right: 20px;"><iframe title="Bouton pour ouvrir la fenêtre contextuelle du programme de fidélité" class="smile-launcher-frame"></iframe></div></div></div></body></html>
+
