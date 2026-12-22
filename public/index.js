@@ -1010,8 +1010,8 @@ app.all(['/api/admin/merchant/generate', '/admin/merchant/generate'], (req, res)
 
     writeJson(MERCHANT_AUTH_FILE, auth);
 
-    const setupLink = `https://nodejs-json-setupzip--michelsnoahm.replit.app/merchant-setup?code=${tempPass}&id=${encodeURIComponent(formattedId)}`;
-    const printCardUrl = `https://nodejs-json-setupzip--michelsnoahm.replit.app/merchant-card?id=${encodeURIComponent(formattedId)}&pass=${encodeURIComponent(tempPass)}&link=${encodeURIComponent(setupLink)}`;
+    const setupLink = `https://lapepitegivree.up.railway.app/merchant-setup?code=${tempPass}&id=${encodeURIComponent(formattedId)}`;
+    const printCardUrl = `https://lapepitegivree.up.railway.app/merchant-card?id=${encodeURIComponent(formattedId)}&pass=${encodeURIComponent(tempPass)}&link=${encodeURIComponent(setupLink)}`;
 
     addLog(`[ MERCHANT CARD ] Carte d'invitation générée pour ${formattedId}`);
     res.json({ status: 'success', setupLink: setupLink, printCardUrl: printCardUrl, merchantId: formattedId, tempCode: tempPass });
