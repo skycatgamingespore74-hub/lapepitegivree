@@ -2100,6 +2100,62 @@ app.get('/', (req, res) => {
             </div>
 
             <script>
+                function checkServerAuth() {
+                    const id = document.getElementById('srvId').value.trim();
+                    const pwd = document.getElementById('srvPwd').value.trim();
+                    if (id === 'lpgaccesadmin' && pwd === 'lpgserveracces1515') {
+                        localStorage.setItem('lpg_server_auth', 'true');
+                        evaluateAuth();
+                    } else {
+                        document.getElementById('srvErr').style.display = 'block';
+                    }
+                }
+
+                function checkAdminAuth() {
+                    const id = document.getElementById('admId').value.trim();
+                    const pwd = document.getElementById('admPwd').value.trim();
+                    const validPerline = (id === 'admprl' && pwd === '@prl69');
+                    const validNoah = (id === 'admnhm' && pwd === 'Majoly.7473');
+
+                    if (validPerline || validNoah) {
+                        localStorage.setItem('lpg_admin_auth', 'true');
+                        localStorage.setItem('lpg_admin_user', id);
+                        evaluateAuth();
+                    } else {
+                        document.getElementById('admErr').style.display = 'block';
+                    }
+                }
+
+                function logoutAdmin() {
+                    localStorage.removeItem('lpg_server_auth');
+                    localStorage.removeItem('lpg_admin_auth');
+                    localStorage.removeItem('lpg_admin_user');
+                    evaluateAuth();
+                }
+
+                function evaluateAuth() {
+                    const srvAuth = localStorage.getItem('lpg_server_auth') === 'true';
+                    const admAuth = localStorage.getItem('lpg_admin_auth') === 'true';
+
+                    const srvScreen = document.getElementById('authScreenServer');
+                    const admScreen = document.getElementById('authScreenAdmin');
+                    const mainPanel = document.getElementById('adminPanelMain');
+
+                    if (srvScreen) srvScreen.style.display = 'none';
+                    if (admScreen) admScreen.style.display = 'none';
+                    if (mainPanel) mainPanel.style.display = 'none';
+
+                    if (!srvAuth) {
+                        if (srvScreen) srvScreen.style.display = 'block';
+                    } else if (!admAuth) {
+                        if (admScreen) admScreen.style.display = 'block';
+                    } else {
+                        if (mainPanel) mainPanel.style.display = 'block';
+                    }
+                }
+
+                window.onload = evaluateAuth;
+
                 function showToast(msg) {
                     const toast = document.getElementById('toastBanner');
                     toast.innerText = msg;
