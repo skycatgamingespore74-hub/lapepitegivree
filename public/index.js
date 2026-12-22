@@ -1563,7 +1563,7 @@ app.get('/', (req, res) => {
             <title>Panel Admin - La Pépite Givrée</title>
             <style>
                 @import url('https://fonts.googleapis.com/css2?family=Ovo&family=Poppins:wght@300;400;600;700&display=swap');
-                body { background: #f6f6f7; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; }
+                body { background: #f6f6f7; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; margin: 0; }
                 .container { max-width: 900px; margin: 0 auto; }
                 .card { background: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
                 h1 { color: #008060; font-size: 24px; text-align: center; margin-bottom: 6px; font-weight: 700; }
@@ -1580,31 +1580,56 @@ app.get('/', (req, res) => {
                 .stat-card h3 { margin: 0; color: #008060; font-size: 22px; }
                 .stat-card p { margin: 5px 0 0 0; color: #6d7175; font-size: 13px; }
                 #toastBanner { display:none; position:fixed; top:20px; right:20px; background:#e3fcef; color:#007f5f; border: 1px solid #57e389; padding: 14px 24px; border-radius: 10px; z-index:99999; font-weight:600; }
+                .auth-box { max-width: 400px; margin: 80px auto; background: #ffffff; padding: 35px; border-radius: 12px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; }
             </style>
         </head>
         <body>
-            <div class="container">
-                <h1>Panel Administrateur - La Pépite Givrée</h1>
-                <p><a href="/logs" style="color:#81d4fa;">Voir les logs serveur en direct (Max Details)</a></p>
+            <!-- ÉTAPE 1 : Connexion Serveur -->
+            <div id="authScreenServer" class="auth-box" style="display: none;">
+                <h2 style="color: #008060; margin-top:0;">🔒 Étape 1 : Accès Serveur</h2>
+                <p style="color: #6d7175; font-size: 13px;">Entrez les identifiants de connexion du serveur</p>
+                <input type="text" id="srvId" placeholder="Identifiant serveur">
+                <input type="password" id="srvPwd" placeholder="Mot de passe serveur">
+                <button onclick="checkServerAuth()">Valider l'accès</button>
+                <p id="srvErr" style="color: #d82c0d; font-size: 12px; margin-top: 10px; display: none;">Identifiant ou mot de passe serveur incorrect.</p>
+            </div>
+
+            <!-- ÉTAPE 2 : Connexion Administrateur -->
+            <div id="authScreenAdmin" class="auth-box" style="display: none;">
+                <h2 style="color: #008060; margin-top:0;">👤 Étape 2 : Connexion Admin</h2>
+                <p style="color: #6d7175; font-size: 13px;">Connectez-vous avec votre compte administrateur (Perline ou Noahm)</p>
+                <input type="text" id="admId" placeholder="Identifiant admin (admprl / admnhm)">
+                <input type="password" id="admPwd" placeholder="Mot de passe admin">
+                <button onclick="checkAdminAuth()">Connexion Administrateur</button>
+                <p id="admErr" style="color: #d82c0d; font-size: 12px; margin-top: 10px; display: none;">Identifiant ou mot de passe admin incorrect.</p>
+            </div>
+
+            <!-- PANNEAU ADMINISTRATEUR COMPLET -->
+            <div id="adminPanelMain" style="display: none;" class="container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h1 style="margin: 0;">💎 Panel Administrateur - La Pépite Givrée</h1>
+                    <button onclick="logoutAdmin()" style="background: #d82c0d; width: auto; padding: 10px 18px; font-size: 12px;">Déconnexion</button>
+                </div>
+                <p><a href="/logs" style="color:#008060; font-weight: 600;">Voir les logs serveur en direct (Max Details)</a></p>
 
                 <div id="toastBanner">Action effectuée avec succès !</div>
 
                 <!-- ⚙️ Gestion des Comptes Marchands (Saisie, Recherche, Réinitialisation, Suppression) -->
-                <div class="card" style="border-color:#00E676;">
+                <div class="card" style="border-color:#008060;">
                     <h2>🔑 Gestion des Comptes Marchands (${merchants.length})</h2>
                     <label for="merchantNameInput">Nom et Prénom du Nouveaux Marchand :</label>
                     <input type="text" id="merchantNameInput" placeholder="ex: Jean Dupont (Génère l'ID : jean.dupont)">
-                    <button type="button" onclick="generateMerchantPdfCard()" style="background:#00E676;color:#000;padding:12px;font-weight:bold;border-radius:6px;border:none;cursor:pointer;width:100%;margin-top:10px;">Générer la Carte PDF (QR Code)</button>
-                    <p id="merchantLinkResult" style="margin-top:10px;color:#81d4fa;font-family:monospace;word-break:break-all;"></p>
+                    <button type="button" onclick="generateMerchantPdfCard()" style="background:#008060;color:#fff;padding:12px;font-weight:600;border-radius:8px;border:none;cursor:pointer;width:100%;margin-top:10px;">Générer la Carte PDF (QR Code)</button>
+                    <p id="merchantLinkResult" style="margin-top:10px;color:#008060;font-family:monospace;word-break:break-all;"></p>
 
-                    <hr style="border-color:#444;margin:20px 0;">
+                    <hr style="border-color:#e1e3e5;margin:20px 0;">
 
                     <h3>📋 Liste des Comptes Marchands Enregistrés</h3>
                     <label for="merchantSearchInput">Rechercher un compte marchand :</label>
                     <input type="text" id="merchantSearchInput" placeholder="🔍 Filtrer par ID marchand..." onkeyup="filterMerchantsList()" style="margin-bottom:12px;">
 
                     <div style="margin-bottom:10px;">
-                        <button type="button" onclick="deleteSelectedMerchants()" style="background:#f44336;color:#fff;padding:8px 12px;font-size:12px;width:auto;display:inline-block;">🗑️ Supprimer les comptes sélectionnés</button>
+                        <button type="button" onclick="deleteSelectedMerchants()" style="background:#d82c0d;color:#fff;padding:8px 12px;font-size:12px;width:auto;display:inline-block;">🗑️ Supprimer les comptes sélectionnés</button>
                     </div>
 
                     <table id="merchantsTable">
@@ -1622,10 +1647,10 @@ app.get('/', (req, res) => {
                                 <td><input type="checkbox" class="merchant-cb" value="${m.merchantId}"></td>
                                 <td><strong>${m.merchantId}</strong></td>
                                 <td><code>${m.tempCode || m.currentCode || 'LPM123'}</code></td>
-                                <td style="color:${isDel ? '#ff1744' : '#00E676'};font-weight:bold;">${isDel ? 'Supprimé' : 'Actif'}</td>
+                                <td style="color:${isDel ? '#d82c0d' : '#008060'};font-weight:bold;">${isDel ? 'Supprimé' : 'Actif'}</td>
                                 <td>
-                                    <button type="button" onclick="resetMerchantPwd('${m.merchantId}')" style="background:#00bcd4;color:#000;padding:4px 8px;font-size:11px;margin-right:4px;">🔄 Réinit. Mdp</button>
-                                    ${!isDel ? `<button type="button" onclick="deleteSingleMerchant('${m.merchantId}')" style="background:#f44336;color:#fff;padding:4px 8px;font-size:11px;">🗑️ Supprimer</button>` : ''}
+                                    <button type="button" onclick="resetMerchantPwd('${m.merchantId}')" style="background:#008060;color:#fff;padding:4px 8px;font-size:11px;margin-right:4px;">🔄 Réinit. Mdp</button>
+                                    ${!isDel ? `<button type="button" onclick="deleteSingleMerchant('${m.merchantId}')" style="background:#d82c0d;color:#fff;padding:4px 8px;font-size:11px;">🗑️ Supprimer</button>` : ''}
                                 </td>
                             </tr>
                             `;
@@ -1634,10 +1659,178 @@ app.get('/', (req, res) => {
                 </div>
 
                 <!-- Espace Marchand : Cartes Cadeaux -->
-                <div class="card" style="border-color:#00bcd4;">
+                <div class="card">
                     <h2>🎁 Espace Marchand - Cartes Cadeaux physiques (${giftcards.length})</h2>
                     <form onsubmit="postActivateCard(event)" style="margin-bottom:15px;">
                         <h3>Activer une nouvelle carte (Format: Aa-000-aA)</h3>
+                        <label for="gcCode">Code Carte (Format: Aa-000-aA) :</label>
+                        <input type="text" id="gcCode" placeholder="Code Carte (ex: AB-482-XY)" required>
+                        <label for="gcAmount">Montant de la réduction (€) :</label>
+                        <input type="number" step="0.01" id="gcAmount" placeholder="Montant (1 € à 500 €)" required>
+                        <button type="submit">Activer la Carte Cadeau (Shopify)</button>
+                    </form>
+
+                    <table>
+                        <tr>
+                            <th>Code Carte</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Date d'activation</th>
+                        </tr>
+                        ${giftcards.map(g => `
+                            <tr>
+                                <td><strong>${g.code}</strong></td>
+                                <td>${g.amount.toFixed(2)} €</td>
+                                <td style="color:#008060;font-weight:bold;">${g.state}</td>
+                                <td>${new Date(g.activatedAt).toLocaleDateString()}</td>
+                            </tr>
+                        `).join('') || '<tr><td colspan="4">Aucune carte activée.</td></tr>'}
+                    </table>
+                </div>
+
+                <!-- 1. Statistiques de Paiements -->
+                <div class="card">
+                    <h2>💰 Statistiques de Paiements (In-App & Dons)</h2>
+                    <div class="stat-box">
+                        <div class="stat-card">
+                            <h3>${payments.totalRevenue.toFixed(2)} €</h3>
+                            <p>Revenus Totaux</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>${payments.subscriptionsCount}</h3>
+                            <p>Abonnements 3€/an</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>${payments.donationsCount}</h3>
+                            <p>Dons Reçus</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Statistiques Utilisateurs (Avec recherche & Ban/Unban & Dissociation) -->
+                <div class="card">
+                    <h2>👥 Statistiques & Activité Utilisateurs (${analytics.length})</h2>
+                    <label for="userSearchInput">Rechercher un utilisateur :</label>
+                    <input type="text" id="userSearchInput" placeholder="🔍 Rechercher un utilisateur par ID ou email..." onkeyup="filterUsers()" style="margin-bottom:12px;">
+                    <table id="usersTable">
+                        <tr>
+                            <th>ID App / Email</th>
+                            <th>Dernière Page</th>
+                            <th>Visites</th>
+                            <th>Actions (Dissocier / Bannir)</th>
+                        </tr>
+                        ${analytics.map(a => {
+                            const isBanned = bans.some(b => b.userId === a.userId || (a.androidId && b.androidId === a.androidId) || (a.ip && b.ip === a.ip));
+                            return `
+                            <tr class="user-row" data-search="${a.userId.toLowerCase()} ${a.email.toLowerCase()}">
+                                <td>
+                                    <strong>${a.userId}</strong> ${isBanned ? '<span style="color:#d82c0d;font-weight:bold;">[BANNI]</span>' : ''}<br>
+                                    <span style="color:#6d7175;font-size:11px;">${a.email}</span>
+                                </td>
+                                <td>${a.page}</td>
+                                <td>${a.visits}</td>
+                                <td>
+                                    ${a.email !== 'Non connecté' ? `<button type="button" onclick="dissociateEmail('${a.userId}')" style="background:#008060;color:#fff;padding:6px 10px;font-size:11px;margin-right:4px;">Dissocier E-mail</button>` : ''}
+                                    ${isBanned ? `
+                                        <button type="button" onclick="unbanUser('${a.userId}')" style="background:#008060;color:#fff;padding:6px 10px;font-size:11px;">Débannir</button>
+                                    ` : `
+                                        <button type="button" onclick="banUserModal('${a.userId}', 'temp')" style="background:#e09b13;color:#fff;padding:6px 10px;font-size:11px;margin-right:4px;">Ban Temp</button>
+                                        <button type="button" onclick="banUserModal('${a.userId}', 'permanent')" style="background:#d82c0d;color:#fff;padding:6px 10px;font-size:11px;">Ban Définitif</button>
+                                    `}
+                                </td>
+                            </tr>
+                            `;
+                        }).join('') || '<tr><td colspan="4" style="text-align:center;">Aucune activité enregistrée.</td></tr>'}
+                    </table>
+                </div>
+
+                <!-- 3. Statut & Version -->
+                <div class="card">
+                    <h2>Statut & Version App (stc.json)</h2>
+                    <form onsubmit="postData(event, '/api/stc', {code: this.code.value, statue: this.statue.value})">
+                        <label for="stcCodeInput">Code App (Version ID) :</label>
+                        <input type="text" id="stcCodeInput" name="code" value="${stc.code || '4684'}">
+                        <label for="stcStatueInput">Statut (live / maintenance / 1 / 2) :</label>
+                        <input type="text" id="stcStatueInput" name="statue" value="${stc.statue || 'live'}">
+                        <button type="submit">Enregistrer le Statut</button>
+                    </form>
+                </div>
+
+                <!-- 4. Message Flash Admin au milieu de l'écran -->
+                <div class="card">
+                    <h2>💬 Message Flash Admin (Pop-up Milieu d'écran)</h2>
+                    <form onsubmit="postData(event, '/api/flash-message', {active: this.active.checked, adminName: this.adminName.value, message: this.message.value})">
+                        <label><input type="checkbox" name="active" ${flashMsg.active ? 'checked' : ''}> Activer l'affichage du Message Flash</label>
+                        <label for="flashAdminNameInput">Nom de l'administrateur :</label>
+                        <input type="text" id="flashAdminNameInput" name="adminName" value="${flashMsg.adminName || 'Nono'}" placeholder="Nom de l'administrateur (ex: Nono / Perline)" required>
+                        <label for="flashMessageInput">Message Flash :</label>
+                        <textarea id="flashMessageInput" name="message" placeholder="Votre message flash..." required>${flashMsg.message || ''}</textarea>
+                        <button type="submit">Diffuser au Milieu de l'Écran</button>
+                    </form>
+                </div>
+
+                <!-- 5. Notifications Push -->
+                <div class="card">
+                    <h2>1. Envoyer une Notification Push</h2>
+                    <form onsubmit="postData(event, '/notification.php', {title: this.title.value, message: this.message.value, url: this.url.value})">
+                        <label for="notifTitleInput">Titre de la notification :</label>
+                        <input type="text" id="notifTitleInput" name="title" value="" placeholder="Titre de la notification" required>
+                        <label for="notifMessageInput">Message de la notification :</label>
+                        <textarea id="notifMessageInput" name="message" placeholder="Message de la notification" required></textarea>
+                        <label for="notifUrlInput">Lien URL de redirection :</label>
+                        <input type="text" id="notifUrlInput" name="url" value="" placeholder="Lien URL de redirection">
+                        <button type="submit">Publier la Notification</button>
+                    </form>
+                </div>
+
+                <!-- 6. Pépite du jour -->
+                <div class="card">
+                    <h2>2. Configurer La Pépite du Jour</h2>
+                    <form onsubmit="postData(event, '/api/pepite-du-jour', {title: this.title.value, description: this.description.value, url: this.url.value})">
+                        <label for="pepiteTitleInput">Titre :</label>
+                        <input type="text" id="pepiteTitleInput" name="title" value="${pepite.title || ''}" placeholder="Titre">
+                        <label for="pepiteDescInput">Description :</label>
+                        <textarea id="pepiteDescInput" name="description" placeholder="Description">${pepite.description || ''}</textarea>
+                        <label for="pepiteUrlInput">Lien URL :</label>
+                        <input type="text" id="pepiteUrlInput" name="url" value="${pepite.url || ''}" placeholder="Lien URL">
+                        <button type="submit">Mettre à jour la Pépite</button>
+                    </form>
+                </div>
+
+                <!-- 7. Lancements Givrés -->
+                <div class="card">
+                    <h2>3. Lancements Givrés (Minuteur Collection)</h2>
+                    <form onsubmit="postData(event, '/api/secret-launches', {title: this.title.value, description: this.description.value, url: this.url.value, timerHours: Number(this.timerHours.value)})">
+                        <label for="launchTitleInput">Nom de la collection :</label>
+                        <input type="text" id="launchTitleInput" name="title" placeholder="Nom de la collection" required>
+                        <label for="launchDescInput">Description :</label>
+                        <textarea id="launchDescInput" name="description" placeholder="Description"></textarea>
+                        <label for="launchUrlInput">Lien URL :</label>
+                        <input type="text" id="launchUrlInput" name="url" placeholder="Lien URL de redirection">
+                        <label for="launchTimerInput">Minuteur (heures) :</label>
+                        <input type="number" id="launchTimerInput" name="timerHours" value="24" required>
+                        <button type="submit">Programmer le Lancement Givré</button>
+                    </form>
+                </div>
+
+                <!-- 8. Live Stream -->
+                <div class="card">
+                    <h2>4. Gestion des Lives du Créateur</h2>
+                    <form onsubmit="postData(event, '/api/live', {isLive: this.isLive.checked, title: this.title.value, url: this.url.value})">
+                        <label><input type="checkbox" name="isLive" ${live.isLive ? 'checked' : ''}> Activer le Live (Envoie une notif auto)</label>
+                        <label for="liveTitleInput">Titre du live :</label>
+                        <input type="text" id="liveTitleInput" name="title" value="${live.title || ''}" placeholder="Titre du live">
+                        <label for="liveUrlInput">URL du live :</label>
+                        <input type="text" id="liveUrlInput" name="url" value="${live.url || ''}" placeholder="URL du live">
+                        <button type="submit">Enregistrer le Live</button>
+                    </form>
+                </div>
+
+                <!-- 9. Mode Admin Abusé & Oiia Cat -->
+                <div class="card">
+                    <h2>5. Mode Admin Abusé &amp; Oiia Cat Transparent</h2>
+                    <form onsubmit="event.preventDefault();
+                        const rewards = JSON.parse(document.getElementById('rewardsJson').value);
                         <label for="gcCode">Code Carte (Format: Aa-000-aA) :</label>
                         <input type="text" id="gcCode" placeholder="Code Carte (ex: AB-482-XY)" required>
                         <label for="gcAmount">Montant de la réduction (€) :</label>
