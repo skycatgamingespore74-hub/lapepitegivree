@@ -1562,12 +1562,26 @@ app.get('/', (req, res) => {
             <meta charset="UTF-8">
             <title>Panel Admin - La Pépite Givrée</title>
             <style>
-                body { background: #0f0f12; color: #fff; font-family: Arial, sans-serif; padding: 20px; }
-                .container { max-width: 850px; margin: 0 auto; }
-                .card { background: #1f1f2a; padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #333; }
-                h1, h2 { color: #00bcd4; }
-                input, textarea, button, select { width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px; box-sizing: border-box; }
-                input, textarea, select { background: #121218; border: 1px solid #444; color: #fff; }
+                @import url('https://fonts.googleapis.com/css2?family=Ovo&family=Poppins:wght@300;400;600;700&display=swap');
+                body { background: #f6f6f7; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; }
+                .container { max-width: 900px; margin: 0 auto; }
+                .card { background: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+                h1 { color: #008060; font-size: 24px; text-align: center; margin-bottom: 6px; font-weight: 700; }
+                h2 { color: #008060; font-size: 18px; margin-top: 0; font-weight: 600; }
+                input, textarea, button, select { width: 100%; padding: 12px 14px; margin-top: 6px; margin-bottom: 14px; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 14px; }
+                input, textarea, select { background: #ffffff; border: 1px solid #8c9196; color: #202223; }
+                button { background: #008060; color: #ffffff; border: none; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+                button:hover { background: #006e52; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+                th, td { border-bottom: 1px solid #e1e3e5; padding: 12px; text-align: left; font-size: 13px; color: #202223; }
+                th { background: #f6f6f7; color: #5c5f62; font-weight: 600; }
+                .stat-box { display: flex; gap: 15px; margin-top: 10px; }
+                .stat-card { background: #f6f6f7; flex: 1; padding: 18px; border-radius: 8px; border: 1px solid #c9ccd0; text-align: center; }
+                .stat-card h3 { margin: 0; color: #008060; font-size: 22px; }
+                .stat-card p { margin: 5px 0 0 0; color: #6d7175; font-size: 13px; }
+                #toastBanner { display:none; position:fixed; top:20px; right:20px; background:#e3fcef; color:#007f5f; border: 1px solid #57e389; padding: 14px 24px; border-radius: 10px; z-index:99999; font-weight:600; }
+            </style>
+        </head>
                 button { background: #ff9800; color: #000; border: none; font-weight: bold; cursor: pointer; }
                 .ticket { background: #121218; padding: 12px; border-radius: 8px; margin-top: 10px; border: 1px solid #333; }
                 table { width: 100%; border-collapse: collapse; margin-top: 10px; }
