@@ -1614,7 +1614,7 @@ app.get('/', (req, res) => {
         <body>
             <div class="wave-bg"></div>
 
-            <div class="auth-wrapper">
+            <div class="auth-wrapper" id="authWrapper" style="display: none;">
                 <!-- ÉTAPE 1 : Connexion Serveur -->
                 <div id="authScreenServer" class="auth-box" style="display: none;">
                     <h2>🔒 Étape 1 : Accès Serveur</h2>
@@ -2005,15 +2005,19 @@ app.get('/', (req, res) => {
 
                     const srvScreen = document.getElementById('authScreenServer');
                     const admScreen = document.getElementById('authScreenAdmin');
+                    const authWrapper = document.getElementById('authWrapper');
                     const mainPanel = document.getElementById('adminPanelMain');
 
                     if (srvScreen) srvScreen.style.display = 'none';
                     if (admScreen) admScreen.style.display = 'none';
+                    if (authWrapper) authWrapper.style.display = 'none';
                     if (mainPanel) mainPanel.style.display = 'none';
 
                     if (!srvAuth) {
+                        if (authWrapper) authWrapper.style.display = 'flex';
                         if (srvScreen) srvScreen.style.display = 'block';
                     } else if (!admAuth) {
+                        if (authWrapper) authWrapper.style.display = 'flex';
                         if (admScreen) admScreen.style.display = 'block';
                     } else {
                         if (mainPanel) mainPanel.style.display = 'block';
