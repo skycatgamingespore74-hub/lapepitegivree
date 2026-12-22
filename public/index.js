@@ -1582,18 +1582,6 @@ app.get('/', (req, res) => {
                 #toastBanner { display:none; position:fixed; top:20px; right:20px; background:#e3fcef; color:#007f5f; border: 1px solid #57e389; padding: 14px 24px; border-radius: 10px; z-index:99999; font-weight:600; }
             </style>
         </head>
-                button { background: #ff9800; color: #000; border: none; font-weight: bold; cursor: pointer; }
-                .ticket { background: #121218; padding: 12px; border-radius: 8px; margin-top: 10px; border: 1px solid #333; }
-                table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-                th, td { border: 1px solid #444; padding: 8px; text-align: left; font-size: 13px; }
-                th { background: #121218; color: #00bcd4; }
-                .stat-box { display: flex; gap: 15px; margin-top: 10px; }
-                .stat-card { background: #121218; flex: 1; padding: 15px; border-radius: 8px; border: 1px solid #00bcd4; text-align: center; }
-                .stat-card h3 { margin: 0; color: #81d4fa; font-size: 20px; }
-                .stat-card p { margin: 5px 0 0 0; color: #aaa; font-size: 12px; }
-                #toastBanner { display:none; position:fixed; top:20px; right:20px; background:#1b5e20; color:#81c784; border: 1px solid #4caf50; padding: 14px 24px; border-radius: 10px; z-index:99999; font-weight:bold; }
-            </style>
-        </head>
         <body>
             <div class="container">
                 <h1>Panel Administrateur - La Pépite Givrée</h1>
