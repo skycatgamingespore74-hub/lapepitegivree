@@ -1563,8 +1563,29 @@ app.get('/', (req, res) => {
             <title>Panel Admin - La Pépite Givrée</title>
             <style>
                 @import url('https://fonts.googleapis.com/css2?family=Ovo&family=Poppins:wght@300;400;600;700&display=swap');
-                body { background: #f6f6f7; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; margin: 0; }
-                .container { max-width: 900px; margin: 0 auto; }
+                body { background: #0f0f12; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; overflow-x: hidden; }
+
+                /* Vagues de couleur en arrière-plan */
+                .wave-bg {
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100vw;
+                    height: 100vh;
+                    z-index: -1;
+                    opacity: 0.25;
+                    background: radial-gradient(circle at 15% 20%, #008060 0%, transparent 40%),
+                                radial-gradient(circle at 85% 80%, #ff9800 0%, transparent 40%),
+                                radial-gradient(circle at 50% 50%, #00bcd4 0%, transparent 50%),
+                                radial-gradient(circle at 80% 20%, #9c27b0 0%, transparent 40%);
+                    animation: wavePulse 12s ease infinite alternate;
+                }
+                @keyframes wavePulse {
+                    0% { transform: scale(1); filter: hue-rotate(0deg); }
+                    100% { transform: scale(1.1); filter: hue-rotate(360deg); }
+                }
+
+                .container { max-width: 900px; margin: 0 auto; width: 100%; position: relative; z-index: 10; }
                 .card { background: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
                 h1 { color: #008060; font-size: 24px; text-align: center; margin-bottom: 6px; font-weight: 700; }
                 h2 { color: #008060; font-size: 18px; margin-top: 0; font-weight: 600; }
@@ -1580,13 +1601,21 @@ app.get('/', (req, res) => {
                 .stat-card h3 { margin: 0; color: #008060; font-size: 22px; }
                 .stat-card p { margin: 5px 0 0 0; color: #6d7175; font-size: 13px; }
                 #toastBanner { display:none; position:fixed; top:20px; right:20px; background:#e3fcef; color:#007f5f; border: 1px solid #57e389; padding: 14px 24px; border-radius: 10px; z-index:99999; font-weight:600; }
-                .auth-box { max-width: 400px; margin: 80px auto; background: #ffffff; padding: 35px; border-radius: 12px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; }
+
+                /* Espace authentification noir et blanc */
+                .auth-box { max-width: 400px; width: 100%; background: #ffffff; padding: 35px; border-radius: 14px; border: 1px solid #e1e3e5; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; position: relative; z-index: 10; }
+                .auth-box h2 { color: #000000; font-size: 22px; margin-top: 0; font-weight: 700; }
+                .auth-box input { width: 100%; padding: 12px 14px; margin: 8px 0 16px 0; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 14px; background: #ffffff; border: 1px solid #8c9196; color: #202223; }
+                .auth-box button { width: 100%; background: #000000; color: #ffffff; padding: 12px; border-radius: 8px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
+                .auth-box button:hover { background: #333333; }
             </style>
         </head>
         <body>
+            <div class="wave-bg"></div>
+
             <!-- ÉTAPE 1 : Connexion Serveur -->
             <div id="authScreenServer" class="auth-box" style="display: none;">
-                <h2 style="color: #008060; margin-top:0;">🔒 Étape 1 : Accès Serveur</h2>
+                <h2>🔒 Étape 1 : Accès Serveur</h2>
                 <p style="color: #6d7175; font-size: 13px;">Entrez les identifiants de connexion du serveur</p>
                 <input type="text" id="srvId" placeholder="Identifiant serveur">
                 <input type="password" id="srvPwd" placeholder="Mot de passe serveur">
@@ -1596,7 +1625,7 @@ app.get('/', (req, res) => {
 
             <!-- ÉTAPE 2 : Connexion Administrateur -->
             <div id="authScreenAdmin" class="auth-box" style="display: none;">
-                <h2 style="color: #008060; margin-top:0;">👤 Étape 2 : Connexion Admin</h2>
+                <h2>👤 Étape 2 : Connexion Admin</h2>
                 <p style="color: #6d7175; font-size: 13px;">Connectez-vous avec votre compte administrateur (Perline ou Noahm)</p>
                 <input type="text" id="admId" placeholder="Identifiant admin (admprl / admnhm)">
                 <input type="password" id="admPwd" placeholder="Mot de passe admin">
