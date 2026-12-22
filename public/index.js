@@ -1563,7 +1563,7 @@ app.get('/', (req, res) => {
             <title>Panel Admin - La Pépite Givrée</title>
             <style>
                 @import url('https://fonts.googleapis.com/css2?family=Ovo&family=Poppins:wght@300;400;600;700&display=swap');
-                body { background: #0f0f12; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; overflow-x: hidden; }
+                body { background: #f6f6f7; color: #202223; font-family: 'Ovo', serif, 'Poppins', sans-serif; padding: 30px 20px; margin: 0; min-height: 100vh; position: relative; }
 
                 /* Vagues de couleur en arrière-plan */
                 .wave-bg {
@@ -1573,7 +1573,7 @@ app.get('/', (req, res) => {
                     width: 100vw;
                     height: 100vh;
                     z-index: -1;
-                    opacity: 0.25;
+                    opacity: 0.18;
                     background: radial-gradient(circle at 15% 20%, #008060 0%, transparent 40%),
                                 radial-gradient(circle at 85% 80%, #ff9800 0%, transparent 40%),
                                 radial-gradient(circle at 50% 50%, #00bcd4 0%, transparent 50%),
@@ -1585,6 +1585,7 @@ app.get('/', (req, res) => {
                     100% { transform: scale(1.1); filter: hue-rotate(360deg); }
                 }
 
+                .auth-wrapper { display: flex; justify-content: center; align-items: center; min-height: 80vh; }
                 .container { max-width: 900px; margin: 0 auto; width: 100%; position: relative; z-index: 10; }
                 .card { background: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
                 h1 { color: #008060; font-size: 24px; text-align: center; margin-bottom: 6px; font-weight: 700; }
@@ -1603,7 +1604,7 @@ app.get('/', (req, res) => {
                 #toastBanner { display:none; position:fixed; top:20px; right:20px; background:#e3fcef; color:#007f5f; border: 1px solid #57e389; padding: 14px 24px; border-radius: 10px; z-index:99999; font-weight:600; }
 
                 /* Espace authentification noir et blanc */
-                .auth-box { max-width: 400px; width: 100%; background: #ffffff; padding: 35px; border-radius: 14px; border: 1px solid #e1e3e5; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; position: relative; z-index: 10; }
+                .auth-box { max-width: 400px; width: 100%; background: #ffffff; padding: 35px; border-radius: 14px; border: 1px solid #e1e3e5; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; position: relative; z-index: 10; }
                 .auth-box h2 { color: #000000; font-size: 22px; margin-top: 0; font-weight: 700; }
                 .auth-box input { width: 100%; padding: 12px 14px; margin: 8px 0 16px 0; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 14px; background: #ffffff; border: 1px solid #8c9196; color: #202223; }
                 .auth-box button { width: 100%; background: #000000; color: #ffffff; padding: 12px; border-radius: 8px; border: none; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s; }
@@ -1613,24 +1614,26 @@ app.get('/', (req, res) => {
         <body>
             <div class="wave-bg"></div>
 
-            <!-- ÉTAPE 1 : Connexion Serveur -->
-            <div id="authScreenServer" class="auth-box" style="display: none;">
-                <h2>🔒 Étape 1 : Accès Serveur</h2>
-                <p style="color: #6d7175; font-size: 13px;">Entrez les identifiants de connexion du serveur</p>
-                <input type="text" id="srvId" placeholder="Identifiant serveur">
-                <input type="password" id="srvPwd" placeholder="Mot de passe serveur">
-                <button onclick="checkServerAuth()">Valider l'accès</button>
-                <p id="srvErr" style="color: #d82c0d; font-size: 12px; margin-top: 10px; display: none;">Identifiant ou mot de passe serveur incorrect.</p>
-            </div>
+            <div class="auth-wrapper">
+                <!-- ÉTAPE 1 : Connexion Serveur -->
+                <div id="authScreenServer" class="auth-box" style="display: none;">
+                    <h2>🔒 Étape 1 : Accès Serveur</h2>
+                    <p style="color: #6d7175; font-size: 13px;">Entrez les identifiants de connexion du serveur</p>
+                    <input type="text" id="srvId" placeholder="Identifiant serveur">
+                    <input type="password" id="srvPwd" placeholder="Mot de passe serveur">
+                    <button onclick="checkServerAuth()">Valider l'accès</button>
+                    <p id="srvErr" style="color: #d82c0d; font-size: 12px; margin-top: 10px; display: none;">Identifiant ou mot de passe serveur incorrect.</p>
+                </div>
 
-            <!-- ÉTAPE 2 : Connexion Administrateur -->
-            <div id="authScreenAdmin" class="auth-box" style="display: none;">
-                <h2>👤 Étape 2 : Connexion Admin</h2>
-                <p style="color: #6d7175; font-size: 13px;">Connectez-vous avec votre compte administrateur (Perline ou Noahm)</p>
-                <input type="text" id="admId" placeholder="Identifiant admin (admprl / admnhm)">
-                <input type="password" id="admPwd" placeholder="Mot de passe admin">
-                <button onclick="checkAdminAuth()">Connexion Administrateur</button>
-                <p id="admErr" style="color: #d82c0d; font-size: 12px; margin-top: 10px; display: none;">Identifiant ou mot de passe admin incorrect.</p>
+                <!-- ÉTAPE 2 : Connexion Administrateur -->
+                <div id="authScreenAdmin" class="auth-box" style="display: none;">
+                    <h2>👤 Étape 2 : Connexion Admin</h2>
+                    <p style="color: #6d7175; font-size: 13px;">Connectez-vous avec votre compte administrateur (Perline ou Noahm)</p>
+                    <input type="text" id="admId" placeholder="Identifiant admin (admprl / admnhm)">
+                    <input type="password" id="admPwd" placeholder="Mot de passe admin">
+                    <button onclick="checkAdminAuth()">Connexion Administrateur</button>
+                    <p id="admErr" style="color: #d82c0d; font-size: 12px; margin-top: 10px; display: none;">Identifiant ou mot de passe admin incorrect.</p>
+                </div>
             </div>
 
             <!-- PANNEAU ADMINISTRATEUR COMPLET -->
@@ -1860,29 +1863,74 @@ app.get('/', (req, res) => {
                     <h2>5. Mode Admin Abusé &amp; Oiia Cat Transparent</h2>
                     <form onsubmit="event.preventDefault();
                         const rewards = JSON.parse(document.getElementById('rewardsJson').value);
-                        <label for="gcCode">Code Carte (Format: Aa-000-aA) :</label>
-                        <input type="text" id="gcCode" placeholder="Code Carte (ex: AB-482-XY)" required>
-                        <label for="gcAmount">Montant de la réduction (€) :</label>
-                        <input type="number" step="0.01" id="gcAmount" placeholder="Montant (1 € à 500 €)" required>
-                        <button type="submit" style="background:#00bcd4;color:#000;margin-top:10px;">Activer la Carte Cadeau (Shopify)</button>
-                    </form>
+                        postData(event, '/api/admin-abuse', {
+                            eventTitle: this.eventTitle.value,
+                            music: { enabled: this.musicEnabled.checked, durationMinutes: Number(this.musicDuration.value) },
+                            crabRave: { enabled: this.crabEnabled.checked, durationMinutes: Number(this.crabDuration.value) },
+                            strangerThings: { enabled: this.stEnabled.checked, durationMinutes: Number(this.stDuration.value) },
+                            nyan: { enabled: this.nyanEnabled.checked, durationMinutes: Number(this.nyanDuration.value) },
+                            oiia: { enabled: this.oiiaEnabled.checked, durationMinutes: Number(this.oiiaDuration.value) },
+                            wheelOfFortune: { enabled: this.wheelEnabled.checked, durationMinutes: Number(this.wheelDuration.value), rewards: rewards }
+                        });">
 
-                    <table>
-                        <tr>
-                            <th>Code Carte</th>
-                            <th>Montant</th>
-                            <th>Statut</th>
-                            <th>Date d'activation</th>
-                        </tr>
-                        ${giftcards.map(g => `
-                            <tr>
-                                <td><strong>${g.code}</strong></td>
-                                <td>${g.amount.toFixed(2)} €</td>
-                                <td style="color:#00E676;font-weight:bold;">${g.state}</td>
-                                <td>${new Date(g.activatedAt).toLocaleDateString()}</td>
-                            </tr>
-                        `).join('') || '<tr><td colspan="4">Aucune carte activée.</td></tr>'}
-                    </table>
+                        <label for="eventTitleInput">Nom de l'événement :</label>
+                        <input type="text" id="eventTitleInput" name="eventTitle" value="${adminAbuse.eventTitle || ''}" placeholder="Nom de l'événement">
+
+                        <hr style="border-color:#e1e3e5;margin:15px 0;">
+
+                        <h3>🎵 Musique : A mi gatito</h3>
+                        <label><input type="checkbox" name="musicEnabled" ${adminAbuse.music && adminAbuse.music.enabled ? 'checked' : ''}> Activer la musique A mi gatito</label>
+                        <label for="musicDurationInput">Durée (minutes) :</label>
+                        <input type="number" id="musicDurationInput" name="musicDuration" value="${adminAbuse.music && adminAbuse.music.durationMinutes ? adminAbuse.music.durationMinutes : 0}">
+
+                        <hr style="border-color:#e1e3e5;margin:15px 0;">
+
+                        <h3>🦀 Mode Crab Rave (Noisetorm)</h3>
+                        <label><input type="checkbox" name="crabEnabled" ${adminAbuse.crabRave && adminAbuse.crabRave.enabled ? 'checked' : ''}> Activer Crab Rave</label>
+                        <label for="crabDurationInput">Durée (minutes) :</label>
+                        <input type="number" id="crabDurationInput" name="crabDuration" value="${adminAbuse.crabRave && adminAbuse.crabRave.durationMinutes ? adminAbuse.crabRave.durationMinutes : 0}">
+
+                        <hr style="border-color:#e1e3e5;margin:15px 0;">
+
+                        <h3>🌌 Mode Stranger Things 4D</h3>
+                        <label><input type="checkbox" name="stEnabled" ${adminAbuse.strangerThings && adminAbuse.strangerThings.enabled ? 'checked' : ''}> Activer Stranger Things 4D</label>
+                        <label for="stDurationInput">Durée (minutes) :</label>
+                        <input type="number" id="stDurationInput" name="stDuration" value="${adminAbuse.stDuration || 0}">
+
+                        <hr style="border-color:#e1e3e5;margin:15px 0;">
+
+                        <h3>🐱 Mode Nyan Cat 3D Overlay</h3>
+                        <label><input type="checkbox" name="nyanEnabled" ${adminAbuse.nyan && adminAbuse.nyan.enabled ? 'checked' : ''}> Activer Nyan Cat 3D</label>
+                        <label for="nyanDurationInput">Durée (minutes) :</label>
+                        <input type="number" id="nyanDurationInput" name="nyanDuration" value="${adminAbuse.nyan && adminAbuse.nyan.durationMinutes ? adminAbuse.nyan.durationMinutes : 0}">
+
+                        <hr style="border-color:#e1e3e5;margin:15px 0;">
+
+                        <h3>🐱🎤 Mode Oiia Cat (Spinning Cat Green Screen Transparent)</h3>
+                        <label><input type="checkbox" name="oiiaEnabled" ${adminAbuse.oiia && adminAbuse.oiia.enabled ? 'checked' : ''}> Activer Oiia Cat Transparent</label>
+                        <label for="oiiaDurationInput">Durée (minutes) :</label>
+                        <input type="number" id="oiiaDurationInput" name="oiiaDuration" value="${adminAbuse.oiia && adminAbuse.oiia.durationMinutes ? adminAbuse.oiia.durationMinutes : 0}">
+
+                        <hr style="border-color:#e1e3e5;margin:15px 0;">
+
+                        <h3>🎡 Roue de la chance</h3>
+                        <label><input type="checkbox" name="wheelEnabled" ${adminAbuse.wheelOfFortune && adminAbuse.wheelOfFortune.enabled ? 'checked' : ''}> Activer la Roue de la chance</label>
+                        <label for="wheelDurationInput">Durée (minutes) :</label>
+                        <input type="number" id="wheelDurationInput" name="wheelDuration" value="${adminAbuse.wheelOfFortune && adminAbuse.wheelOfFortune.durationMinutes ? adminAbuse.wheelOfFortune.durationMinutes : 0}">
+
+                        <label for="rewardsJson">Configuration JSON des cases :</label>
+                        <textarea id="rewardsJson" rows="5">${rewardsJson}</textarea>
+
+                        <div class="preview-box" style="background:#f6f6f7;padding:12px;border-radius:8px;margin-bottom:14px;">
+                            <strong>Aperçu :</strong>
+                            <div id="wheelPreview" style="margin-top:6px;font-size:13px;color:#008060;"></div>
+                        </div>
+
+                        <div style="display:flex; gap:10px; margin-top:15px;">
+                            <button type="submit" style="background:#008060;color:#fff;flex:1;">Lancer les Événements</button>
+                            <button type="button" onclick="stopAllEvents()" style="background:#d82c0d;color:#fff;flex:1;">Arrêter les Événements</button>
+                        </div>
+                    </form>
                 </div>
 
                 <!-- 1. Statistiques de Paiements -->
