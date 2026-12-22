@@ -1,0 +1,11 @@
+{
+  "name": "lapepitegivre-server",
+  "version": "1.0.0",
+  "main": "public/index.js",
+  "scripts": {
+    "start": "node public/index.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}
