@@ -1325,12 +1325,14 @@ app.all('/merchant-setup', (req, res) => {
                         <meta charset="UTF-8">
                         <title>Nouveau mot de passe - La Pépite Givrée</title>
                         <style>
-                            body { background: #0f0f12; color: #fff; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-                            .box { background: #1f1f2a; padding: 30px; border-radius: 12px; border: 1px solid #00bcd4; max-width: 400px; text-align: center; }
-                            h1 { color: #00bcd4; font-size: 22px; }
-                            p { color: #aaa; font-size: 14px; }
-                            input { width: 100%; padding: 12px; margin: 15px 0; background: #121218; border: 1px solid #444; color: #fff; border-radius: 6px; box-sizing: border-box; }
-                            .btn { background: #00bcd4; color: #000; padding: 12px 20px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; width: 100%; }
+                            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+                            body { background: #f6f6f7; color: #202223; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+                            .box { background: #ffffff; padding: 35px; border-radius: 12px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 400px; width: 100%; text-align: center; }
+                            h1 { color: #008060; font-size: 22px; margin-top: 0; }
+                            p { color: #6d7175; font-size: 14px; }
+                            input { width: 100%; padding: 12px 14px; margin: 12px 0; background: #ffffff; border: 1px solid #8c9196; color: #202223; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 14px; }
+                            .btn { background: #008060; color: #ffffff; padding: 12px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; font-size: 14px; }
+                            .btn:hover { background: #006e52; }
                         </style>
                     </head>
                     <body>
@@ -1351,9 +1353,9 @@ app.all('/merchant-setup', (req, res) => {
             } else {
                 return res.send(`
                     <!DOCTYPE html>
-                    <html lang="fr"><body style="background:#0f0f12;color:#fff;font-family:Arial;padding:40px;text-align:center;">
-                    <h2 style="color:#ff1744;">❌ Identifiant ou code temporaire incorrect</h2>
-                    <a href="/merchant-setup?code=${code}&id=${encodeURIComponent(merchantId)}" style="color:#00bcd4;">Réessayer</a>
+                    <html lang="fr"><body style="background:#f6f6f7;color:#202223;font-family:'Poppins',sans-serif;padding:40px;text-align:center;">
+                    <h2 style="color:#d82c0d;">❌ Identifiant ou code temporaire incorrect</h2>
+                    <a href="/merchant-setup?code=${code}&id=${encodeURIComponent(merchantId)}" style="color:#008060;font-weight:600;">Réessayer</a>
                     </body></html>
                 `);
             }
@@ -1373,11 +1375,13 @@ app.all('/merchant-setup', (req, res) => {
                         <meta charset="UTF-8">
                         <title>Redirection App - La Pépite Givrée</title>
                         <style>
-                            body { background: #0f0f12; color: #fff; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
-                            .box { background: #1f1f2a; padding: 30px; border-radius: 12px; border: 1px solid #00E676; max-width: 400px; }
-                            h1 { color: #00E676; font-size: 22px; }
-                            p { color: #aaa; font-size: 14px; }
-                            .btn { background: #00E676; color: #000; padding: 12px 20px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; text-decoration: none; display: inline-block; box-sizing: border-box; }
+                            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+                            body { background: #f6f6f7; color: #202223; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
+                            .box { background: #ffffff; padding: 35px; border-radius: 12px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 400px; width: 100%; }
+                            h1 { color: #008060; font-size: 22px; margin-top: 0; }
+                            p { color: #6d7175; font-size: 14px; }
+                            .btn { background: #008060; color: #ffffff; padding: 12px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; width: 100%; margin-top: 15px; text-decoration: none; display: inline-block; box-sizing: border-box; font-size: 14px; }
+                            .btn:hover { background: #006e52; }
                         </style>
                     </head>
                     <body>
@@ -1405,12 +1409,14 @@ app.all('/merchant-setup', (req, res) => {
             <meta charset="UTF-8">
             <title>Connexion Marchand - La Pépite Givrée</title>
             <style>
-                body { background: #0f0f12; color: #fff; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-                .box { background: #1f1f2a; padding: 30px; border-radius: 12px; border: 1px solid #00bcd4; max-width: 400px; text-align: center; }
-                h1 { color: #00bcd4; font-size: 22px; }
-                p { color: #aaa; font-size: 14px; }
-                input { width: 100%; padding: 12px; margin: 12px 0; background: #121218; border: 1px solid #444; color: #fff; border-radius: 6px; box-sizing: border-box; }
-                .btn { background: #00bcd4; color: #000; padding: 12px 20px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; width: 100%; }
+                @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+                body { background: #f6f6f7; color: #202223; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+                .box { background: #ffffff; padding: 35px; border-radius: 12px; border: 1px solid #e1e3e5; box-shadow: 0 4px 12px rgba(0,0,0,0.05); max-width: 400px; width: 100%; text-align: center; }
+                h1 { color: #008060; font-size: 22px; margin-top: 0; }
+                p { color: #6d7175; font-size: 14px; }
+                input { width: 100%; padding: 12px 14px; margin: 12px 0; background: #ffffff; border: 1px solid #8c9196; color: #202223; border-radius: 8px; box-sizing: border-box; font-family: 'Poppins', sans-serif; font-size: 14px; }
+                .btn { background: #008060; color: #ffffff; padding: 12px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; width: 100%; transition: background 0.2s; font-size: 14px; }
+                .btn:hover { background: #006e52; }
             </style>
         </head>
         <body>
